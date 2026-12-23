@@ -353,7 +353,8 @@ TARGET_COMMON_QTI_COMPONENTS := \
     audio \
     av \
     bt \
-    overlay
+    overlay \
+    usb
 
 # Sensors
 PRODUCT_PACKAGES += \
