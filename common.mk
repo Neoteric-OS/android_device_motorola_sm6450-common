@@ -355,7 +355,8 @@ TARGET_COMMON_QTI_COMPONENTS := \
     bt \
     overlay \
     usb \
-    vibrator
+    vibrator \
+    wfd
 
 # Sensors
 PRODUCT_PACKAGES += \
