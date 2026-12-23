@@ -220,6 +220,7 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/init/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
+$(call soong_config_set,ufsbsg,ufsframework,bsg)
 
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true
