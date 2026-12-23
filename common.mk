@@ -351,7 +351,8 @@ PRODUCT_COPY_FILES += \
 # QTI Common Components
 TARGET_COMMON_QTI_COMPONENTS := \
     audio \
-    av
+    av \
+    bt
 
 # Sensors
 PRODUCT_PACKAGES += \
