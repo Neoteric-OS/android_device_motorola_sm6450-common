@@ -313,6 +313,12 @@ PRODUCT_PACKAGES += \
     Wifi11AxResCommon
 endif
 
+# Parts
+PRODUCT_PACKAGES += \
+    MotoGameMode \
+    MotoParts \
+    init.moto.parts.rc
+
 # Partitions
 PRODUCT_BUILD_PVMFW_IMAGE := true
 PRODUCT_USE_DYNAMIC_PARTITIONS := true

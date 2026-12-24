@@ -232,6 +232,8 @@ include device/qcom/sepolicy_vndr/sm8750/SEPolicy.mk
 include device/qcom/common/sepolicy/SEPolicy.mk
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public
 
 # Health
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED := 1
