@@ -312,8 +312,7 @@ PRODUCT_PACKAGES += \
 
 ifeq ($(findstring adrastea,$(TARGET_WIFI_VARIANTS)),)
 PRODUCT_PACKAGES += \
-    Wifi6gResCommon \
-    Wifi11AxResCommon
+    Wifi6gResCommon
 endif
 
 # Parts

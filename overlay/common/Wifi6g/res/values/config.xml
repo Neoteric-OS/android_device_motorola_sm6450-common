@@ -4,9 +4,6 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Boolean indicating whether the WiFi chipset has 6GHz band support -->
-    <bool name="config_wifi6ghzSupport">true</bool>
-
     <!-- Wifi driver supports 6GHz band for softap -->
     <bool name="config_wifiSoftap6ghzSupported">false</bool>
 
