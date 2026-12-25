@@ -243,6 +243,9 @@ TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS := true
 # Thermal
 $(call soong_config_set,qti_thermal,netlink,true)
 
+# Softap
+TARGET_USES_LOCAL_QSAP := true
+
 # Verified Boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
