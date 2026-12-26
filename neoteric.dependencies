@@ -7,6 +7,48 @@
   },
   {
     "remote": "neoteric",
+    "repository": "android_vendor_qcom_opensource_agm",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/audio/agm",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
+    "repository": "android_vendor_qcom_opensource_audioreach-graphservices",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/audio/graphservices",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
+    "repository": "android_vendor_qcom_opensource_arpal-lx",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/audio/pal",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
+    "repository": "android_hardware_qcom_audio",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/audio/primary-hal",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
+    "repository": "android_vendor_qcom_opensource_display-core",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/display/core",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
+    "repository": "android_hardware_qcom_display",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/display/hal",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
+    "repository": "android_vendor_qcom_opensource_display-intf",
+    "target_path": "hardware/qcom-caf/sm8450-6.6/display/intf",
+    "revision": "cnb-8450-6.6"
+  },
+  {
+    "remote": "neoteric",
     "repository": "android_kernel_motorola_sm6450",
     "target_path": "kernel/motorola/sm6450",
     "revision": "cnb"
