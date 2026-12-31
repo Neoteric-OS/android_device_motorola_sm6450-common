@@ -84,8 +84,6 @@ qrtr-gunyah.ko
 msm_sysstats.ko
 msm_show_resume_irq.ko
 mhi.ko
-mhi_dev_uci.ko
-mhi_dev_dtr.ko
 pinctrl-spmi-gpio.ko
 pinctrl-spmi-mpp.ko
 pwm-qti-lpg.ko
@@ -139,7 +137,7 @@ dmesg_dumper.ko
 gh_tlmm_vm_mem_access.ko
 qfprom-sys.ko
 msm_performance.ko
-fsa4480-i2c.ko
+fsa4480_i2c.ko
 qti-fixed-regulator.ko
 qcom_pm8008-regulator.ko
 qcom-amoled-regulator.ko
@@ -149,7 +147,6 @@ hvc_gunyah.ko
 msm_geni_serial.ko
 rdbg.ko
 qcom_iommu_debug.ko
-drm_dp_aux_bus.ko
 drm_display_helper.ko
 qseecom_proxy.ko
 qcom-i2c-pmic.ko
@@ -162,8 +159,6 @@ phy-qcom-emu.ko
 phy-msm-ssusb-qmp.ko
 phy-msm-snps-hs.ko
 dwc3-msm.ko
-xhci-sideband.ko
-ehset.ko
 lvstest.ko
 f_fs_ipc_log.ko
 usb_f_cdev.ko
@@ -177,7 +172,7 @@ qcom-hv-haptics.ko
 i2c-msm-geni.ko
 qcom-pon.ko
 reboot-mode.ko
-qti_battery_charger.ko
+qti-battery-charger.ko
 qcom-spmi-adc-tm5.ko
 qcom-spmi-temp-alarm.ko
 qti_qmi_sensor_v2.ko
@@ -197,7 +192,6 @@ leds-qpnp-flash-v2.ko
 leds-qpnp-vibrator-ldo.ko
 leds-qti-tri-led.ko
 si_core_module.ko
-mem_object.ko
 qcom_pil_info.ko
 rproc_qcom_common.ko
 qcom_q6v5.ko
@@ -234,7 +228,6 @@ coresight-remote-etm.ko
 coresight-tmc-sec.ko
 coresight-qmi.ko
 stm_core.ko
-stm_p_basic.ko
 stm_p_ost.ko
 stm_console.ko
 stm_ftrace.ko
