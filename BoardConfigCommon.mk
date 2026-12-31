@@ -66,7 +66,9 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_KERNEL_CMDLINE += \
     printk.devkmsg=on \
     scsi_mod.scan=sync \
-    firmware_class.path=/vendor/firmware_mnt/image
+    firmware_class.path=/vendor/firmware_mnt/image \
+    clk_ignore_unused \
+    regulator_ignore_unused
 
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
@@ -79,19 +81,24 @@ BOARD_BOOTCONFIG += \
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_BASE := 0x00000000
-TARGET_KERNEL_VERSION := 6.6
+TARGET_KERNEL_VERSION := 6.12
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6450
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/parrot_perf.config \
-    vendor/ext_config/moto-parrot.config \
-    vendor/ext_config/moto-parrot-$(PRODUCT_DEVICE).config
+TARGET_KERNEL_QCOM_SOURCE := kernel/motorola/sm6450-qcom
+TARGET_KERNEL_CONFIG := gki_defconfig vendor/parrot_perf_inline.config
+TARGET_KERNEL_CLANG_VERSION := r536225
+TARGET_KERNEL_RUST_VERSION := 1.82.0.p2
+TARGET_KERNEL_ADDITIONAL_FLAGS = \
+    KCONFIG_EXT_PREFIX=../sm6450-qcom/ \
+    KBUILD_INTREE_MODULES_LIST=$(BUILD_TOP)/$(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.list.gki.parrot \
+    KCFLAGS=-D__ANDROID_COMMON_KERNEL__ \
+    RUSTC=$(BUILD_TOP)/prebuilts/rust/linux-x86/$(TARGET_KERNEL_RUST_VERSION)/bin/rustc \
+    BINDGEN=$(BUILD_TOP)/prebuilts/clang-tools/linux-x86-6.12/bin/bindgen
 
 # Kernel modules
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE += \
-    $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.parrot \
+    $(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.vendor_blocklist.msm.parrot \
     $(DEVICE_PATH)/kernel/modules.blocklist
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE += $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 
@@ -108,75 +115,22 @@ BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := \
 
 BOOT_KERNEL_MODULES += \
     $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) \
-    $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+    $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) \
+    deferred-free-helper.ko \
+    icc-clk.ko \
+    llcc-qcom.ko \
+    wcd_usbss_i2c.ko
 SYSTEM_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/kernel/modules.load.system_dlkm))
 
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm6450-modules
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola
 TARGET_KERNEL_EXT_MODULES := \
-    qcom/opensource/mmrm-driver \
-    qcom/opensource/mm-drivers/msm_ext_display \
-    qcom/opensource/mm-drivers/sync_fence \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/securemsm-kernel \
-    qcom/opensource/synx-kernel \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/data-kernel/drivers/smem-mailbox \
-    qcom/opensource/datarmnet-ext/mem \
-    qcom/opensource/dataipa/drivers/platform/msm \
-    qcom/opensource/datarmnet/core \
-    qcom/opensource/datarmnet-ext/aps \
-    qcom/opensource/datarmnet-ext/offload \
-    qcom/opensource/datarmnet-ext/perf \
-    qcom/opensource/datarmnet-ext/perf_tether \
-    qcom/opensource/datarmnet-ext/sch \
-    qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/datarmnet-ext/wlan \
-    qcom/opensource/display-drivers/msm \
-    qcom/opensource/dsp-kernel \
-    qcom/opensource/graphics-kernel \
-    qcom/opensource/spu-kernel \
-    qcom/opensource/touch-drivers \
-    qcom/opensource/video-driver \
-    qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.adrastea \
-    qcom/opensource/wlan/qcacld-3.0/.qca6490 \
-    qcom/opensource/wlan/qcacld-3.0/.qca6750 \
-    qcom/opensource/bt-kernel \
-    nxp/opensource/driver \
-    st/opensource/driver
+    sm6450-qcom:kbuild \
+    $(addprefix sm6450-modules/,$(addsuffix :kbuild, \
+        $(shell sed 's/\#.*$$//;/^$$/d' $(TARGET_KERNEL_EXT_MODULE_ROOT)/sm6450-modules/scripts/inline/modules.list)))
 
-TARGET_KERNEL_EXT_MODULES += \
-    motorola/drivers/mmi_annotate \
-    motorola/drivers/mmi_info \
-    motorola/drivers/power/bm_adsp_ulog \
-    motorola/drivers/power/mmi_charger \
-    motorola/drivers/power/qti_glink_charger \
-    motorola/drivers/power/qpnp_adaptive_charge \
-    motorola/drivers/misc/utag \
-    motorola/drivers/mmi_relay \
-    motorola/drivers/misc/mmi_sys_temp \
-    motorola/drivers/sensors \
-    motorola/drivers/backlight/aw99703 \
-    motorola/drivers/backlight/ktd3136 \
-    motorola/drivers/misc/awinic/sarsensor \
-    motorola/drivers/misc/sx937x \
-    motorola/drivers/misc/stk501xx \
-    motorola/drivers/input/touchscreen/touchscreen_mmi \
-    motorola/drivers/input/touchscreen/chipone_tddi_v3_mmi \
-    motorola/drivers/input/touchscreen/focaltech_0flash_v2_mmi \
-    motorola/drivers/input/touchscreen/focaltech_touch_v3_4 \
-    motorola/drivers/input/touchscreen/goodix_berlin_mmi \
-    motorola/drivers/input/touchscreen/ili9882_mmi \
-    motorola/drivers/input/touchscreen/ilitek_v4_mmi \
-    motorola/drivers/input/misc/anc_fps_mmi \
-    motorola/drivers/input/misc/fpc_fps_mmi \
-    motorola/drivers/input/misc/goodix_fod_mmi \
-    motorola/drivers/wlan_antenna \
-    motorola/drivers/regulator/dio8015 \
-    motorola/drivers/regulator/wl2866d \
-    motorola/drivers/fm \
-    motorola/drivers/nfc/st21nfc \
-    motorola/drivers/ese/st54x
+BUILD_BROKEN_SRC_DIR_RW_ALLOWLIST += \
+    $(abspath kernel/motorola/sm6450-qcom) \
+    $(abspath kernel/motorola/sm6450-modules)
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
