@@ -86,10 +86,14 @@ BOARD_USES_GENERIC_KERNEL_IMAGE := true
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6450
 TARGET_KERNEL_QCOM_SOURCE := kernel/motorola/sm6450-qcom
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/parrot_perf_inline.config
+TARGET_KERNEL_CLANG_VERSION := r536225
+TARGET_KERNEL_RUST_VERSION := 1.82.0.p2
 TARGET_KERNEL_ADDITIONAL_FLAGS = \
     KCONFIG_EXT_PREFIX=../sm6450-qcom/ \
     KBUILD_INTREE_MODULES_LIST=$(BUILD_TOP)/$(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.list.gki.parrot \
-    KCFLAGS=-D__ANDROID_COMMON_KERNEL__
+    KCFLAGS=-D__ANDROID_COMMON_KERNEL__ \
+    RUSTC=$(BUILD_TOP)/prebuilts/rust/linux-x86/$(TARGET_KERNEL_RUST_VERSION)/bin/rustc \
+    BINDGEN=$(BUILD_TOP)/prebuilts/clang-tools/linux-x86-6.12/bin/bindgen
 
 # Kernel modules
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE += \
