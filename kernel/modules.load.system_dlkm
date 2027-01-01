@@ -1,3 +1,4 @@
+crc-ccitt.ko
 gzvm.ko
 kheaders.ko
 zsmalloc.ko
@@ -40,7 +41,6 @@ cdc-acm.ko
 usbserial.ko
 ftdi_sio.ko
 ptp.ko
-ptp_kvm.ko
 pps_core.ko
 pwrseq-core.ko
 hci_uart.ko

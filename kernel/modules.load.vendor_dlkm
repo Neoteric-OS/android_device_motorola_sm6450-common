@@ -6,11 +6,8 @@ pinctrl-spmi-mpp.ko
 pwm-qti-lpg.ko
 pci-msm-drv.ko
 qcom-spmi-wled.ko
-camcc-sm4450.ko
-debugcc-sm4450.ko
 debugcc-parrot.ko
 camcc-parrot.ko
-gpucc-sm4450.ko
 gpucc-parrot.ko
 videocc-parrot.ko
 bam_dma.ko
@@ -50,7 +47,6 @@ qti_battery_debug.ko
 charger-ulog-glink.ko
 pmic-glink-debug.ko
 pmic-pon-log.ko
-dmesg_dumper.ko
 gh_tlmm_vm_mem_access.ko
 qfprom-sys.ko
 msm_performance.ko
@@ -94,13 +90,11 @@ qcom-spmi-adc-tm5.ko
 qcom-spmi-temp-alarm.ko
 qti_qmi_sensor_v2.ko
 qti_qmi_cdev.ko
-policy_engine.ko
 bcl_soc.ko
 qti_userspace_cdev.ko
 ddr_cdev.ko
 qti_cpufreq_cdev.ko
 thermal_config.ko
-sdpm_clk.ko
 qti_devfreq_cdev.ko
 qcom-cpufreq-hw.ko
 qcom_lpm.ko
@@ -276,3 +270,6 @@ qti_glink_charger.ko
 qpnp_adaptive_charge.ko
 mmi_sys_temp.ko
 msm_kgsl.ko
+qcom-pm8008.ko
+leds-qcom-flash.ko
+leds-qcom-lpg.ko

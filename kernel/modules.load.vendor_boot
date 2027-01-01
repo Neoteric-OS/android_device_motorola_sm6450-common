@@ -6,15 +6,12 @@ phy-qcom-ufs.ko
 phy-qcom-ufs-qmp-v4-waipio.ko
 phy-qcom-ufs-qrbtc-sdm845.ko
 pinctrl-msm.ko
-pinctrl-ravelin.ko
 pinctrl-parrot.ko
 clk-qcom.ko
 clk-dummy.ko
 gdsc-regulator.ko
 clk-rpmh.ko
-dispcc-sm4450.ko
 dispcc-parrot.ko
-gcc-sm4450.ko
 gcc-parrot.ko
 qcom_aoss.ko
 cmd-db.ko
@@ -76,7 +73,6 @@ nvmem_qcom-spmi-sdam.ko
 icc-bcm-voter.ko
 icc-rpmh.ko
 qnoc-parrot.ko
-qnoc-ravelin.ko
 qnoc-qos.ko
 icc-debug.ko
 qrtr.ko
