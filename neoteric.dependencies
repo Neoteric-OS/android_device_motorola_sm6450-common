@@ -51,31 +51,31 @@
     "remote": "neoteric",
     "repository": "android_kernel_motorola_sm6450",
     "target_path": "kernel/motorola/sm6450",
-    "revision": "cnb"
+    "revision": "cnb-618"
   },
   {
     "remote": "neoteric",
     "repository": "android_kernel_motorola_sm6450-devicetrees",
     "target_path": "kernel/motorola/sm6450-devicetrees",
-    "revision": "cnb"
+    "revision": "cnb-618"
   },
   {
     "remote": "neoteric",
     "repository": "android_kernel_motorola_sm6450-modules",
     "target_path": "kernel/motorola/sm6450-modules",
-    "revision": "cnb"
+    "revision": "cnb-618"
   },
   {
     "remote": "neoteric",
     "repository": "android_kernel_motorola_sm6450-qcom",
     "target_path": "kernel/motorola/sm6450-qcom",
-    "revision": "cnb"
+    "revision": "cnb-618"
   },
   {
     "remote": "neoteric",
     "repository": "android_kernel_motorola_sm6450-qcom-devicetree",
     "target_path": "kernel/motorola/sm6450-qcom-devicetree",
-    "revision": "cnb"
+    "revision": "cnb-618"
   },
   {
     "remote": "lineage",
