@@ -81,20 +81,17 @@ BOARD_BOOTCONFIG += \
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_BASE := 0x00000000
-TARGET_KERNEL_VERSION := 6.12
+TARGET_KERNEL_VERSION := 6.18
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
 TARGET_KERNEL_SOURCE := kernel/motorola/sm6450
 TARGET_KERNEL_QCOM_SOURCE := kernel/motorola/sm6450-qcom
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/parrot_perf_inline.config
-TARGET_KERNEL_CLANG_VERSION := r536225
-TARGET_KERNEL_RUST_VERSION := 1.82.0.p2
+TARGET_KERNEL_CLANG_VERSION := r596125
 TARGET_KERNEL_ADDITIONAL_FLAGS = \
     KCONFIG_EXT_PREFIX=../sm6450-qcom/ \
     KBUILD_INTREE_MODULES_LIST=$(BUILD_TOP)/$(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.list.gki.parrot \
-    KCFLAGS=-D__ANDROID_COMMON_KERNEL__ \
-    RUSTC=$(BUILD_TOP)/prebuilts/rust/linux-x86/$(TARGET_KERNEL_RUST_VERSION)/bin/rustc \
-    BINDGEN=$(BUILD_TOP)/prebuilts/clang-tools/linux-x86-6.12/bin/bindgen
+    KCFLAGS=-D__ANDROID_COMMON_KERNEL__
 
 # Kernel modules
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE += \
@@ -117,6 +114,10 @@ BOOT_KERNEL_MODULES += \
     $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) \
     $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) \
     deferred-free-helper.ko \
+    gunyah.ko \
+    gunyah_hypercall.ko \
+    gunyah_platform_hooks.ko \
+    gunyah_rsc_mgr.ko \
     icc-clk.ko \
     llcc-qcom.ko \
     wcd_usbss_i2c.ko
