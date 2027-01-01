@@ -88,6 +88,7 @@ TARGET_KERNEL_SOURCE := kernel/motorola/sm6450
 TARGET_KERNEL_QCOM_SOURCE := kernel/motorola/sm6450-qcom
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/parrot_perf_inline.config
 TARGET_KERNEL_CLANG_VERSION := r596125
+TARGET_KERNEL_CLANG_PATH = $(BUILD_TOP)/prebuilts/clang/kernel/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)
 TARGET_KERNEL_ADDITIONAL_FLAGS = \
     KCONFIG_EXT_PREFIX=../sm6450-qcom/ \
     KBUILD_INTREE_MODULES_LIST=$(BUILD_TOP)/$(TARGET_KERNEL_QCOM_SOURCE)/modules-lists/modules.list.gki.parrot \
