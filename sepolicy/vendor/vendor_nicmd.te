@@ -1,0 +1,3 @@
+allow vendor_nicmd self:netlink_route_socket nlmsg;
+allowxperm vendor_nicmd self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
+allow vendor_nicmd self:netlink_xfrm_socket nlmsg;
