@@ -78,6 +78,13 @@
     "revision": "cnb-618"
   },
   {
+    "remote": "neoteric",
+    "repository": "android_prebuilts_clang_kernel_linux-x86_clang-r596125",
+    "target_path": "prebuilts/clang/kernel/linux-x86/clang-r596125",
+    "revision": "cnb-618",
+    "clone-depth": "1"
+  },
+  {
     "remote": "lineage",
     "repository": "android_vendor_qcom_opensource_audio-hal_st-hal-ar",
     "target_path": "vendor/qcom/opensource/audio-hal/st-hal",
