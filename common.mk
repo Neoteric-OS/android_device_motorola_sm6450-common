@@ -129,20 +129,9 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.mapper@4.0-impl-qti-display \
-    init.qti.display_boot.rc \
-    init.qti.display_boot.sh \
-    libfilefinder \
-    mapper.qti \
-    vendor.qti.hardware.display.allocator-service \
-    vendor.qti.hardware.display.composer-service \
-    vendor.qti.hardware.display.demura-service \
-    vendor.qti.hardware.display.snapalloc-impl
+    init.qti.display_boot.rc
 
 DISPLAY_HAL_DIR := hardware/qcom-caf/sm8450-6.6/display/core
-
-PRODUCT_COPY_FILES += \
-    $(DISPLAY_HAL_DIR)/../hal/config/snapdragon_color_libs_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/snapdragon_color_libs_config.xml
 
 PRODUCT_COPY_FILES += \
     $(DISPLAY_HAL_DIR)/config/sdm_display_resolution_extn.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display/sdm_display_resolution_extn.xml \
@@ -154,9 +143,6 @@ PRODUCT_COPY_FILES += \
     $(DISPLAY_HAL_DIR)/snapalloc/resources/graphics_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/graphics_alignments.json \
     $(DISPLAY_HAL_DIR)/snapalloc/resources/ubwc_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/ubwc_alignments.json \
     $(DISPLAY_HAL_DIR)/snapalloc/resources/video_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/video_alignments.json
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
 # Dolby
 $(call inherit-product, hardware/dolby/dolby.mk)
@@ -352,11 +338,14 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, device/qcom/common/system/alarm/qti-alarm.mk)
 
 # QTI Common Components
+TARGET_KERNEL_VERSION := 6.18
+QCOM_DISPLAY_VARIANT := sm8450-6.6
 TARGET_COMMON_QTI_COMPONENTS := \
     audio \
     av \
     bt \
     charging \
+    display \
     gps \
     overlay \
     usb \
