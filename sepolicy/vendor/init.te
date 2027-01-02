@@ -1,2 +1,5 @@
 allow init sysfs_kprofiles:file { open read write setattr };
 allow init sysfs_ufs_health:file { open read write setattr };
+
+allow init debugfs_tracing_debug:dir mounton;
+allow init vendor_sysfs_sd:file w_file_perms;
