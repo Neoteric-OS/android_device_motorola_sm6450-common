@@ -132,7 +132,8 @@ TARGET_KERNEL_EXT_MODULES := \
 
 BUILD_BROKEN_SRC_DIR_RW_ALLOWLIST += \
     $(abspath kernel/motorola/sm6450-qcom) \
-    $(abspath kernel/motorola/sm6450-modules)
+    $(abspath kernel/motorola/sm6450-modules) \
+    $(abspath ota)
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
