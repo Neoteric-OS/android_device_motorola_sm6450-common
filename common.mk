@@ -334,13 +334,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     vendor/qcom/opensource/power/config/parrot/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
-# Power-off alarm
-$(call inherit-product, device/qcom/common/system/alarm/qti-alarm.mk)
-
 # QTI Common Components
 TARGET_KERNEL_VERSION := 6.18
 QCOM_DISPLAY_VARIANT := sm8450-6.6
 TARGET_COMMON_QTI_COMPONENTS := \
+    alarm \
     audio \
     av \
     bt \
